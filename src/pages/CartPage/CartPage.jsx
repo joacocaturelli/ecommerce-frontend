@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { checkoutThunk } from "../../store/features/cartSlice";
 import ProductList from "../../components/ProductList/ProductList";
@@ -9,9 +10,23 @@ import styles from "./CartPage.module.css";
 function CartPage() {
   const dispatch = useDispatch();
 
-  const { items, loading, error } = useSelector(
+  const { items, loading, updating, error } = useSelector(
     (state) => state.cart
   );
+
+  const [redirecting, setRedirecting] = useState(false);
+
+  // Al volver atrás desde Stripe el navegador puede restaurar la página
+  // tal como estaba, con el botón todavía bloqueado
+  useEffect(() => {
+    function handlePageShow(event) {
+      if (event.persisted) setRedirecting(false);
+    }
+
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
   const totalInCents = items.reduce((acc, item) => {
     const priceInCents = Math.round(
@@ -25,11 +40,18 @@ function CartPage() {
   const isEmpty = items.length === 0;
 
   async function handleCheckOut() {
-    const order = await dispatch(
-      checkoutThunk()
-    ).unwrap();
+    try {
+      setRedirecting(true);
 
-    window.location.href = order.url;
+      const order = await dispatch(
+        checkoutThunk()
+      ).unwrap();
+
+      window.location.href = order.url;
+    } catch {
+      // toastMiddleware ya muestra el error
+      setRedirecting(false);
+    }
   }
 
   return (
@@ -86,8 +108,9 @@ function CartPage() {
                 <Button
                   onClick={handleCheckOut}
                   className={styles.buyButton}
+                  disabled={updating || redirecting}
                 >
-                  Comprar
+                  {redirecting ? "Redirigiendo al pago..." : "Comprar"}
                 </Button>
               </div>
             </>
