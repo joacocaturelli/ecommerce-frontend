@@ -15,11 +15,10 @@ function OrderSuccessPage() {
   const navigate = useNavigate();
   const { orderId } = useParams();
 
-  const {
-    currentOrder,
-    loading,
-    error
-  } = useSelector((state) => state.order);
+  const { currentOrder, error } = useSelector((state) => state.order);
+
+  // El store puede tener todavía el pedido que se vio antes
+  const order = currentOrder?.id === orderId ? currentOrder : null;
 
   useEffect(() => {
     let attempts = 0;
@@ -65,20 +64,7 @@ function OrderSuccessPage() {
     navigate("/products");
   }
 
-  if (loading && !currentOrder) {
-    return (
-      <main className="page">
-        <section className="container">
-          <StatusMessage
-            title="Confirmando tu pedido..."
-            description="Estamos comprobando el estado del pago."
-          />
-        </section>
-      </main>
-    );
-  }
-
-  if (error && !currentOrder) {
+  if (error && !order) {
     return (
       <main className="page">
         <section className="container">
@@ -92,23 +78,22 @@ function OrderSuccessPage() {
     );
   }
 
-  if (!currentOrder) {
+  if (!order) {
     return (
       <main className="page">
         <section className="container">
           <StatusMessage
-            title="Pedido no encontrado"
-            description="No hemos podido encontrar la información de este pedido."
-            variant="warning"
+            title="Confirmando tu pedido..."
+            description="Estamos comprobando el estado del pago."
           />
         </section>
       </main>
     );
   }
 
-  const isPaid = currentOrder.status === "PAID";
-  const isPending = currentOrder.status === "PENDING";
-  const isCancelled = currentOrder.status === "CANCELLED";
+  const isPaid = order.status === "PAID";
+  const isPending = order.status === "PENDING";
+  const isCancelled = order.status === "CANCELLED";
 
   return (
     <main className="page">
@@ -174,7 +159,7 @@ function OrderSuccessPage() {
             />
           )}
 
-          <OrderCard order={currentOrder} />
+          <OrderCard order={order} />
 
           <div className={styles.actions}>
             <Button onClick={handleViewOrders}>
