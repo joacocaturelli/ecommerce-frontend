@@ -11,6 +11,8 @@ function ProductCardCart({ product, quantity }) {
 
   const productId = product.id
 
+  const inStock = product.isActive && product.stock > 0
+
   function handleRemoveToCart() {
     dispatch(removeProductThunk(productId))
   }
@@ -30,8 +32,12 @@ function ProductCardCart({ product, quantity }) {
       </Link>
 
       <div className={styles.productHeader}>
-        <p className={product.stock > 0 ? styles.stockOk : styles.stockNo}>
-          {product.stock > 0 ? 'En stock' : 'Sin stock'}
+        <p className={inStock ? styles.stockOk : styles.stockNo}>
+          {!product.isActive
+            ? 'No disponible'
+            : inStock
+              ? 'En stock'
+              : 'Sin stock'}
         </p>
       </div>
 

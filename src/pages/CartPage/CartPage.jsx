@@ -28,7 +28,11 @@ function CartPage() {
     return () => window.removeEventListener("pageshow", handlePageShow);
   }, []);
 
+  const hasUnavailable = items.some((item) => !item.product.isActive);
+
   const totalInCents = items.reduce((acc, item) => {
+    if (!item.product.isActive) return acc;
+
     const priceInCents = Math.round(
       Number(item.product.price) * 100
     );
@@ -99,6 +103,14 @@ function CartPage() {
                 cart={true}
               />
 
+              {hasUnavailable && (
+                <StatusMessage
+                  title="Hay productos que ya no están disponibles"
+                  description="Elimínalos del carrito para poder comprar el resto."
+                  variant="warning"
+                />
+              )}
+
               <div className={styles.summary}>
                 <div className={styles.total}>
                   <span>Total</span>
@@ -108,7 +120,7 @@ function CartPage() {
                 <Button
                   onClick={handleCheckOut}
                   className={styles.buyButton}
-                  disabled={updating || redirecting}
+                  disabled={updating || redirecting || hasUnavailable}
                 >
                   {redirecting ? "Redirigiendo al pago..." : "Comprar"}
                 </Button>
