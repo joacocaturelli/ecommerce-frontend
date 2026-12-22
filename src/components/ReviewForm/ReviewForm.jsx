@@ -79,6 +79,7 @@ function ReviewForm({ review, onCreate, onUpdate, user, submitting }) {
           name="comment"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
+          maxLength={1000}
           disabled={submitting}
           placeholder="Comenta qué te pareció el producto"
         />
