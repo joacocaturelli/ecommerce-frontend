@@ -148,7 +148,9 @@ npm install
 
 ### 3. Configurar las variables de entorno
 
-Crear un archivo `.env` en la raíz del proyecto con las variables necesarias para conectar el frontend con el backend.
+No hace falta ninguna para empezar: en desarrollo, Vite redirige `/api` a `http://localhost:3000`, donde debe estar arrancado el backend.
+
+Si tu backend usa otra dirección, copia `.env.example` como `.env` y cambia `API_PROXY_TARGET`.
 
 ### 4. Ejecutar el proyecto
 
