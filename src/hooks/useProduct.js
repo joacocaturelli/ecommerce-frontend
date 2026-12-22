@@ -22,7 +22,7 @@ export function useProduct(productId) {
         const data = await getProductById(productId); // Traemos el producto
         setProduct(data); // Lo guardamos en products
       } catch (err) {
-        const apiError = getApiError(error);
+        const apiError = getApiError(err);
 
         setError(apiError);
         dispatch(showError(apiError.message));

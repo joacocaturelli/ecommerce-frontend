@@ -83,8 +83,16 @@ function ProductDetailPage() {
       <main className="page">
         <div className="container">
           <StatusMessage
-            title="Ha ocurrido un error"
-            description={error}
+            title={
+              error.status === 404
+                ? "Producto no encontrado"
+                : "Ha ocurrido un error"
+            }
+            description={
+              error.status === 404
+                ? "Prueba buscando algún otro producto"
+                : error
+            }
             variant="error"
           />
         </div>
