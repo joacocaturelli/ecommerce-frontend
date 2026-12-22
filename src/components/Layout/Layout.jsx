@@ -6,6 +6,7 @@ import { getMeThunk } from "../../store/features/authSlice";
 import { Outlet } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Header from "../Header/Header";
+import ServerNotice from "../ServerNotice/ServerNotice";
 import Toast from "../Toast/Toast";
 import styles from "./Layout.module.css";
 
@@ -30,6 +31,8 @@ function Layout() {
   return (
     <div className={styles.container}>
       <Header />
+
+      <ServerNotice />
 
       <Outlet />
 
