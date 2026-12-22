@@ -9,6 +9,7 @@ function ReviewList({ productId, user }) {
   const {
     reviews,
     revLoading,
+    revSubmitting,
     revError,
     createReview,
     updateReview,
@@ -53,11 +54,14 @@ function ReviewList({ productId, user }) {
         Reviews
       </h2>
 
+      {/* La key reinicia el formulario al crear o eliminar la review */}
       <ReviewForm
+        key={userReview ? 'edit' : 'new'}
         review={userReview}
         onCreate={createReview}
         onUpdate={updateReview}
         user={user}
+        submitting={revSubmitting}
       />
 
       {reviews.length === 0 ? (
@@ -78,6 +82,7 @@ function ReviewList({ productId, user }) {
                   type="button"
                   className={styles.deleteButton}
                   onClick={deleteReview}
+                  disabled={revSubmitting}
                   aria-label="Eliminar review"
                 >
                   Eliminar

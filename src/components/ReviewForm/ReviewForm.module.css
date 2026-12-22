@@ -97,8 +97,71 @@
    RATING
 ========================= */
 
-input[name="rating"] {
-  max-width: 120px;
+.hint {
+  color: var(--color-text-muted);
+
+  font-size: var(--font-sm);
+}
+
+.rating {
+  border: none;
+}
+
+.stars {
+  display: flex;
+}
+
+.star,
+.starFilled {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: var(--radius-md);
+
+  color: var(--color-text-muted);
+
+  font-size: 1.75rem;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.starFilled {
+  color: var(--color-primary);
+}
+
+.star:hover {
+  color: var(--color-primary);
+}
+
+.star:focus-within,
+.starFilled:focus-within {
+  outline: 2px solid var(--color-secondary);
+}
+
+/* Oculto a la vista, pero accesible con teclado y lector de pantalla */
+.starInput {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+
+  cursor: inherit;
+}
+
+.rating:disabled {
+  opacity: 0.6;
+}
+
+.rating:disabled .star,
+.rating:disabled .starFilled {
+  cursor: not-allowed;
 }
 
 

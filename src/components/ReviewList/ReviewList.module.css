@@ -187,6 +187,12 @@
   outline-offset: 3px;
 }
 
+.deleteButton:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
 .deleteButton:active {
   transform: translateY(0) scale(0.98);
 }
