@@ -64,6 +64,9 @@ const authSlice = createSlice({
       state.error = null;
       state.checkingAuth = false;
     },
+    clearAuthError: (state) => {
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
     // Para funciones Asincronas
@@ -145,7 +148,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearAuth } = authSlice.actions;
+export const { clearAuth, clearAuthError } = authSlice.actions;
 
 export const selectIsAdmin = (state) => {
   return state.auth.user?.role === "ADMIN";
