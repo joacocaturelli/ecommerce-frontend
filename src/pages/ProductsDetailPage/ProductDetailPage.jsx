@@ -11,6 +11,7 @@ import Button from "../../components/Button/Button";
 import ButtonBack from "../../components/ButtonBack/ButtonBack.jsx";
 import ReviewList from "../../components/ReviewList/ReviewList";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
+import { formatPrice } from "../../utils/formatPrice";
 import styles from "./ProductDetailPage.module.css";
 
 function ProductDetailPage() {
@@ -83,8 +84,16 @@ function ProductDetailPage() {
       <main className="page">
         <div className="container">
           <StatusMessage
-            title="Ha ocurrido un error"
-            description={error}
+            title={
+              error.status === 404
+                ? "Producto no encontrado"
+                : "Ha ocurrido un error"
+            }
+            description={
+              error.status === 404
+                ? "Prueba buscando algún otro producto"
+                : error
+            }
             variant="error"
           />
         </div>
@@ -152,7 +161,7 @@ function ProductDetailPage() {
             </p>
 
             <p className={styles.price}>
-              {product.price}€
+              {formatPrice(product.price)}
             </p>
 
             <div className={styles.infoCart}>
@@ -237,6 +246,7 @@ function ProductDetailPage() {
       </div>
 
       <ReviewList
+        key={productId}
         productId={productId}
         user={user}
       />

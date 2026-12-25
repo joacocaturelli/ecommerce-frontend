@@ -47,70 +47,70 @@ const router = createBrowserRouter([
         path: "/cart",
         element: 
         <PrivateRoute>
-          <CartPage />,
+          <CartPage />
         </PrivateRoute>
       },
       {
         path: "/wishlist",
         element: 
         <PrivateRoute>
-          <WishlistPage />,
+          <WishlistPage />
         </PrivateRoute>
       },
       {
         path: "/orders",
         element: 
         <PrivateRoute>
-          <AllOrdersPage />,
+          <AllOrdersPage />
         </PrivateRoute>
       },
       {
         path: "/order/:orderId",
         element: 
         <PrivateRoute>
-          <OrderPage />,
+          <OrderPage />
         </PrivateRoute>
       },
       {
         path: "/order/:orderId/success",
         element: 
         <PrivateRoute>
-          <OrderSuccessPage />,
+          <OrderSuccessPage />
         </PrivateRoute>
       },
       {
         path: "/profile",
         element: 
         <PrivateRoute>
-          <ProfilePage />,
+          <ProfilePage />
         </PrivateRoute>
       },
       {
         path: "/admin",
         element: 
         <PrivateRoute requiredRole={'ADMIN'}>
-          <AdminPage />,
+          <AdminPage />
         </PrivateRoute>
       },
       {
         path: "/admin/products",
         element: 
         <PrivateRoute requiredRole={'ADMIN'}>
-          <AdminProductPage />,
+          <AdminProductPage />
         </PrivateRoute>
       },
       {
         path: "/admin/products/form",
         element: 
         <PrivateRoute requiredRole={'ADMIN'}>
-          <AdminProductFormPage />,
+          <AdminProductFormPage />
         </PrivateRoute>
       },
       {
         path: "/admin/products/form/:productId",
         element: 
         <PrivateRoute requiredRole={'ADMIN'}>
-          <AdminProductFormPage />,
+          <AdminProductFormPage />
         </PrivateRoute>
       },
     ],

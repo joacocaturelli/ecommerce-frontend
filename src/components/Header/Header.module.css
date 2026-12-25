@@ -403,7 +403,11 @@
 
     opacity: 0;
 
+    /* Cerrado no debe recibir el foco del teclado */
+    visibility: hidden;
+
     transition:
+      visibility 350ms ease,
       max-height 350ms ease,
       padding 350ms ease,
       opacity 250ms ease,
@@ -419,6 +423,7 @@
     border-bottom-color: var(--color-border);
 
     opacity: 1;
+    visibility: visible;
 
     overflow-y: auto;
   }

@@ -4,6 +4,21 @@ import { useProducts } from "../../hooks/useProducts";
 import Button from "../Button/Button";
 import styles from "./ProductForm.module.css";
 
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+function getImageError(file) {
+  if (!IMAGE_TYPES.includes(file.type)) {
+    return "La imagen debe ser JPEG, PNG o WebP";
+  }
+
+  if (file.size > MAX_IMAGE_SIZE) {
+    return "La imagen no puede superar los 5 MB";
+  }
+
+  return null;
+}
+
 function ProductForm({ product }) {
   const navigate = useNavigate();
 
@@ -11,22 +26,14 @@ function ProductForm({ product }) {
 
   const [loading, setLoading] = useState(false);
 
-  const [name, setName] = useState("");
-  const [stock, setStock] = useState("");
-  const [description, setDescription] = useState("");
-  const [price, setPrice] = useState("");
+  const [name, setName] = useState(product?.name ?? "");
+  const [stock, setStock] = useState(product?.stock ?? "");
+  const [description, setDescription] = useState(product?.description ?? "");
+  const [price, setPrice] = useState(product?.price ?? "");
   const [imageFile, setImageFile] = useState(null);
+  const [imageError, setImageError] = useState(null);
 
   const nameInputRef = useRef(null);
-
-  useEffect(() => {
-    if (product) {
-      setName(product.name);
-      setStock(product.stock);
-      setDescription(product.description ?? "");
-      setPrice(product.price);
-    }
-  }, [product]);
 
   useEffect(() => {
     nameInputRef.current?.focus();
@@ -37,8 +44,14 @@ function ProductForm({ product }) {
 
     if (!selectedFile) return;
 
-    if (selectedFile.size > 5 * 1024 * 1024) {
-      console.log("La imagen no puede ser mayor a 5MB");
+    const newImageError = getImageError(selectedFile);
+
+    setImageError(newImageError);
+
+    // Descartamos también la imagen anterior para no enviarla por error
+    if (newImageError) {
+      event.target.value = "";
+      setImageFile(null);
       return;
     }
 
@@ -69,8 +82,8 @@ function ProductForm({ product }) {
       }
 
       navigate("/admin/products");
-    } catch (error) {
-      console.log(error);
+    } catch {
+      // useProducts ya muestra el error; el formulario se queda abierto
     } finally {
       setLoading(false);
     }
@@ -95,6 +108,7 @@ function ProductForm({ product }) {
             type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
+            maxLength={120}
             disabled={loading}
             required
           />
@@ -110,6 +124,7 @@ function ProductForm({ product }) {
             name="description"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
+            maxLength={2000}
             disabled={loading}
             rows="5"
           />
@@ -171,10 +186,16 @@ function ProductForm({ product }) {
             className={styles.fileInput}
             name="imageUrl"
             type="file"
-            accept="image/*"
+            accept={IMAGE_TYPES.join(",")}
             onChange={handleFileChange}
             disabled={loading}
           />
+
+          {imageError && (
+            <span className={styles.imageError} role="alert">
+              {imageError}
+            </span>
+          )}
 
           {imageFile && (
             <span className={styles.selectedFile}>

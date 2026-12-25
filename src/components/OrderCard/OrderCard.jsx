@@ -1,3 +1,4 @@
+import { formatPrice } from '../../utils/formatPrice'
 import styles from './OrderCard.module.css'
 
 function OrderCard({ order }) {
@@ -29,12 +30,12 @@ function OrderCard({ order }) {
               <h3>{product.productName}</h3>
 
               <p>
-                {product.quantity} × {product.price}€
+                {product.quantity} × {formatPrice(product.price)}
               </p>
             </div>
 
             <p className={styles.itemTotal}>
-              {(product.price * product.quantity).toFixed(2)}€
+              {formatPrice(product.price * product.quantity)}
             </p>
           </article>
         ))}
@@ -43,7 +44,7 @@ function OrderCard({ order }) {
       <footer className={styles.orderFooter}>
         <span>Total</span>
 
-        <strong>{order.total}€</strong>
+        <strong>{formatPrice(order.total)}</strong>
       </footer>
     </section>
   )

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Button from '../Button/Button'
+import { formatPrice } from '../../utils/formatPrice'
 import styles from './ProductCardAdmin.module.css'
 
 function ProductCardAdmin({
@@ -48,7 +49,7 @@ function ProductCardAdmin({
 
       <div className={styles.productFooter}>
         <h3 className={styles.price}>
-          {product.price}€
+          {formatPrice(product.price)}
         </h3>
 
         <div className={styles.actions}>

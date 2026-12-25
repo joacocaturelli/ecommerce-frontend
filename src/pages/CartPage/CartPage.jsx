@@ -1,19 +1,39 @@
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { checkoutThunk } from "../../store/features/cartSlice";
 import ProductList from "../../components/ProductList/ProductList";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import Button from "../../components/Button/Button";
 import ButtonBack from "../../components/ButtonBack/ButtonBack";
+import { formatPrice } from "../../utils/formatPrice";
 import styles from "./CartPage.module.css";
 
 function CartPage() {
   const dispatch = useDispatch();
 
-  const { items, loading, error } = useSelector(
+  const { items, loading, updating, error } = useSelector(
     (state) => state.cart
   );
 
+  const [redirecting, setRedirecting] = useState(false);
+
+  // Al volver atrás desde Stripe el navegador puede restaurar la página
+  // tal como estaba, con el botón todavía bloqueado
+  useEffect(() => {
+    function handlePageShow(event) {
+      if (event.persisted) setRedirecting(false);
+    }
+
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
+  const hasUnavailable = items.some((item) => !item.product.isActive);
+
   const totalInCents = items.reduce((acc, item) => {
+    if (!item.product.isActive) return acc;
+
     const priceInCents = Math.round(
       Number(item.product.price) * 100
     );
@@ -21,15 +41,22 @@ function CartPage() {
     return acc + priceInCents * item.quantity;
   }, 0);
 
-  const total = (totalInCents / 100).toFixed(2);
+  const total = formatPrice(totalInCents / 100);
   const isEmpty = items.length === 0;
 
   async function handleCheckOut() {
-    const order = await dispatch(
-      checkoutThunk()
-    ).unwrap();
+    try {
+      setRedirecting(true);
 
-    window.location.href = order.url;
+      const order = await dispatch(
+        checkoutThunk()
+      ).unwrap();
+
+      window.location.href = order.url;
+    } catch {
+      // toastMiddleware ya muestra el error
+      setRedirecting(false);
+    }
   }
 
   return (
@@ -77,17 +104,26 @@ function CartPage() {
                 cart={true}
               />
 
+              {hasUnavailable && (
+                <StatusMessage
+                  title="Hay productos que ya no están disponibles"
+                  description="Elimínalos del carrito para poder comprar el resto."
+                  variant="warning"
+                />
+              )}
+
               <div className={styles.summary}>
                 <div className={styles.total}>
                   <span>Total</span>
-                  <strong>{total}€</strong>
+                  <strong>{total}</strong>
                 </div>
 
                 <Button
                   onClick={handleCheckOut}
                   className={styles.buyButton}
+                  disabled={updating || redirecting || hasUnavailable}
                 >
-                  Comprar
+                  {redirecting ? "Redirigiendo al pago..." : "Comprar"}
                 </Button>
               </div>
             </>

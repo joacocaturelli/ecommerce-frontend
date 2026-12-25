@@ -56,8 +56,9 @@ const cartSlice = createSlice({
   name: "cart",
   initialState: {
     items: [],
-    loading: false,
-    error: null,
+    loading: false, // Carga inicial del carrito
+    updating: false, // Añadir, eliminar o checkout en curso
+    error: null, // Solo errores al cargar el carrito
   },
   reducers: {
     clearCart: (state) => {
@@ -81,48 +82,44 @@ const cartSlice = createSlice({
         state.error = action.payload;
       })
 
+      // Añadir, eliminar y checkout usan 'updating' y no guardan 'error':
+      // el fallo se avisa con un toast (toastMiddleware) y el carrito sigue visible
+
       // AddProduct
       .addCase(addProductThunk.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        state.updating = true;
       })
       .addCase(addProductThunk.fulfilled, (state, action) => {
-        state.loading = false;
+        state.updating = false;
         state.error = null;
         state.items = action.payload;
       })
-      .addCase(addProductThunk.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
+      .addCase(addProductThunk.rejected, (state) => {
+        state.updating = false;
       })
 
       // RemoveProduct
       .addCase(removeProductThunk.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        state.updating = true;
       })
       .addCase(removeProductThunk.fulfilled, (state, action) => {
-        state.loading = false;
+        state.updating = false;
         state.error = null;
         state.items = action.payload;
       })
-      .addCase(removeProductThunk.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
+      .addCase(removeProductThunk.rejected, (state) => {
+        state.updating = false;
       })
 
       // Checkout
       .addCase(checkoutThunk.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        state.updating = true;
       })
       .addCase(checkoutThunk.fulfilled, (state) => {
-        state.loading = false;
-        state.error = null;
+        state.updating = false;
       })
-      .addCase(checkoutThunk.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
+      .addCase(checkoutThunk.rejected, (state) => {
+        state.updating = false;
       });
   },
 });

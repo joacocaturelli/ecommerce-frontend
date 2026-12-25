@@ -175,7 +175,8 @@
 ========================= */
 
 .currentImage,
-.selectedFile {
+.selectedFile,
+.imageError {
   font-size: var(--font-xs);
   line-height: 1.4;
 }
@@ -186,6 +187,11 @@
 
 .selectedFile {
   color: var(--color-primary);
+  font-weight: 600;
+}
+
+.imageError {
+  color: var(--color-danger);
   font-weight: 600;
 }
 

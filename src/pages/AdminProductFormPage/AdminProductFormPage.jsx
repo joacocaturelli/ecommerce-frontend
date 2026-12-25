@@ -53,7 +53,11 @@ function AdminProductFormPage() {
 
         {!loading && !error && (
           <div className={styles.formContainer}>
-            <ProductForm product={product} />
+            {/* La key reinicia el formulario al cambiar de producto */}
+            <ProductForm
+              key={productId ?? "new"}
+              product={product}
+            />
           </div>
         )}
       </section>

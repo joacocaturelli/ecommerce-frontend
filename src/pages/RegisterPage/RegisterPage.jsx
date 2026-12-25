@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { registerThunk } from "../../store/features/authSlice";
+import { clearAuthError, registerThunk } from "../../store/features/authSlice";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import Button from "../../components/Button/Button";
 import styles from "./RegisterPage.module.css";
@@ -25,6 +25,16 @@ function RegisterPage() {
   useEffect(() => {
     emailInputRef.current?.focus();
   }, []);
+
+  // El error de login y registro es el mismo en el store:
+  // lo quitamos al entrar y al salir para que no pase de una página a otra
+  useEffect(() => {
+    dispatch(clearAuthError());
+
+    return () => {
+      dispatch(clearAuthError());
+    };
+  }, [dispatch]);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -54,7 +64,7 @@ function RegisterPage() {
 
           <div className={styles.header}>
             <p className={styles.eyebrow}>
-              React Shop Lab
+              Mi Tiendita Online
             </p>
 
             <h1 className={styles.title}>
@@ -93,6 +103,7 @@ function RegisterPage() {
                 onChange={handleChange}
                 disabled={loading}
                 autoComplete="name"
+                maxLength={60}
                 required
               />
             </label>

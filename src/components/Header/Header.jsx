@@ -77,11 +77,11 @@ function Header() {
           onClick={handleNavClick}
         >
           <span className={styles.logoMain}>
-            React Shop
+            Mi Tiendita
           </span>
 
           <span className={styles.logoSub}>
-            Lab
+            Online
           </span>
         </Link>
 

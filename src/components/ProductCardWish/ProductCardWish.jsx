@@ -3,6 +3,7 @@ import { addProductThunk } from '../../store/features/cartSlice'
 import { Link } from 'react-router-dom'
 import Button from '../Button/Button'
 import ButtonWishlist from '../ButtonWishlist/ButtonWishlist'
+import { formatPrice } from '../../utils/formatPrice'
 import styles from './ProductCardWish.module.css'
 
 function ProductCardWish({ product }) {
@@ -62,7 +63,7 @@ function ProductCardWish({ product }) {
 
       <div className={styles.productFooter}>
         <h3 className={styles.price}>
-          {product.price}€
+          {formatPrice(product.price)}
         </h3>
 
         <Button

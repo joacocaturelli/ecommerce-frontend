@@ -12,7 +12,10 @@ function OrderPage() {
   const { orderId } = useParams()
 
   const { currentOrder, loading, error } = useSelector((state) => state.order)
-  
+
+  // El store puede tener todavía el pedido que se vio antes
+  const order = currentOrder?.id === orderId ? currentOrder : null
+
   useEffect(() => {
     dispatch(getOrderByIdThunk(orderId))
   }, [dispatch, orderId])
@@ -45,9 +48,9 @@ function OrderPage() {
           />
         )}
 
-        {!loading && !error && currentOrder && (
+        {!loading && !error && order && (
           <>
-            <OrderCard order={currentOrder} />
+            <OrderCard order={order} />
 
             <div className={styles.actions}>
               <NavLink

@@ -4,6 +4,7 @@ import cartReducer from "./features/cartSlice.js";
 import wishlistReducer from "./features/wishlistSlice.js";
 import orderReducer from "./features/orderSlice.js";
 import toastReducer from "./features/toastSlice.js";
+import serverReducer from "./features/serverSlice.js";
 import toastMiddleware from "./middleware/toastMiddleware.js";
 
 export const store = configureStore({
@@ -13,6 +14,7 @@ export const store = configureStore({
     wishlist: wishlistReducer,
     order: orderReducer,
     toast: toastReducer,
+    server: serverReducer,
   },
 
   middleware: (getDefaultMiddleware) => {
