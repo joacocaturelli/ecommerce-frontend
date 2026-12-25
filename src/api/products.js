@@ -29,6 +29,12 @@ export async function deleteProduct(productId) {
   return response.data.data;
 }
 
+// deleteProduct solo lo desactiva; este lo borra del todo
+export async function removeProduct(productId) {
+  const response = await apiClient.delete(`/products/${productId}`);
+  return response.data.data;
+}
+
 export async function restoreProduct(productId) {
   const response = await apiClient.put(`/products/activate/${productId}`);
   return response.data.data;

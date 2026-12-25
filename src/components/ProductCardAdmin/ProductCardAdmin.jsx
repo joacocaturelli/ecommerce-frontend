@@ -5,17 +5,10 @@ import styles from './ProductCardAdmin.module.css'
 
 function ProductCardAdmin({
   product,
-  deactivateProduct,
-  activateProduct
+  busy,
+  onToggle,
+  onDelete
 }) {
-  function handleToggleActive() {
-    if (product.isActive) {
-      deactivateProduct(product.id)
-    } else {
-      activateProduct(product.id)
-    }
-  }
-
   return (
     <article className={styles.card}>
 
@@ -61,12 +54,25 @@ function ProductCardAdmin({
           </Link>
 
           <Button
-            onClick={handleToggleActive}
+            onClick={() => onToggle(product)}
+            disabled={busy}
             size="small"
             variant={product.isActive ? 'adminDanger' : 'common'}
           >
             {product.isActive ? 'Desactivar' : 'Activar'}
           </Button>
+
+          {/* Solo se borran del todo los que ya están retirados de la tienda */}
+          {!product.isActive && (
+            <Button
+              onClick={() => onDelete(product)}
+              disabled={busy}
+              size="small"
+              variant="adminDanger"
+            >
+              Borrar
+            </Button>
+          )}
         </div>
       </div>
 
