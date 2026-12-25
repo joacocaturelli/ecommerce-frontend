@@ -85,7 +85,7 @@ button:hover {
   --color-primary-hover: #4d0c17;
 
   --color-secondary: var(--sea-green);
-  --color-secondary-hover: #476f47;
+  --color-secondary-hover: #7aa579;
 
   --color-background: var(--lemon-chiffon);
   --color-surface: #faf8d8;
@@ -97,8 +97,8 @@ button:hover {
 
   --color-border: rgba(1, 25, 54, 0.18);
 
-  --color-success: var(--sea-green);
-  --color-warning: #b58b00;
+  --color-success: #416a40;
+  --color-warning: #7d6000;
   --color-danger: var(--night-bordeaux);
 
   /* Shadows */
@@ -154,8 +154,8 @@ button:hover {
   --color-primary: #e8899a;
   --color-primary-hover: #f0a6b3;
 
-  --color-secondary: var(--sea-green);
-  --color-secondary-hover: #6da66c;
+  --color-secondary: #7fb87d;
+  --color-secondary-hover: #97c795;
 
   --color-background: var(--prussian-blue);
   --color-surface: var(--graphite);
@@ -168,7 +168,7 @@ button:hover {
 
   --color-border: rgba(244, 240, 187, 0.18);
 
-  --color-success: var(--sea-green);
+  --color-success: #7fb87d;
   --color-warning: #d2ae32;
   --color-danger: #ff8a80;
 
