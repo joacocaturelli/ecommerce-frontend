@@ -10,7 +10,7 @@ export function useReviews(productId) {
   const dispatch = useDispatch();
 
   const [reviews, setReviews] = useState([]);
-  const [revLoading, setRevLoading] = useState(false);
+  const [revLoading, setRevLoading] = useState(true);
   const [revSubmitting, setRevSubmitting] = useState(false);
   const [revError, setRevError] = useState(null);
 
@@ -20,22 +20,6 @@ export function useReviews(productId) {
   async function fetchReviews() {
     const data = await apiReview.getReviewsByProductId(productId);
     setReviews(data);
-  }
-
-  async function loadReviews() {
-    try {
-      setRevLoading(true);
-      setRevError(null);
-
-      await fetchReviews();
-    } catch (error) {
-      const apiError = getApiError(error);
-
-      setRevError(apiError);
-      dispatch(showError(apiError.message));
-    } finally {
-      setRevLoading(false);
-    }
   }
 
   // Ejecuta un envío (crear, editar o eliminar) y refresca la lista.
@@ -70,9 +54,33 @@ export function useReviews(productId) {
     return submit(() => apiReview.deleteReview(productId));
   }
 
+  // Carga inicial
   useEffect(() => {
+    let ignore = false; // Evita guardar la respuesta si el componente ya no está
+
+    async function loadReviews() {
+      try {
+        const data = await apiReview.getReviewsByProductId(productId);
+
+        if (!ignore) setReviews(data);
+      } catch (error) {
+        if (ignore) return;
+
+        const apiError = getApiError(error);
+
+        setRevError(apiError);
+        dispatch(showError(apiError.message));
+      } finally {
+        if (!ignore) setRevLoading(false);
+      }
+    }
+
     loadReviews();
-  }, [productId]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [productId, dispatch]);
 
   return {
     reviews,

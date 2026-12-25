@@ -8,28 +8,12 @@ export function useProducts(includeInactive = false) {
   const dispatch = useDispatch();
 
   const [products, setProducts] = useState([]); // Estado para el array de productos
-  const [loading, setLoading] = useState(false); // Estado para Loading
+  const [loading, setLoading] = useState(true); // Estado para Loading
   const [error, setError] = useState(null); // Estado para el manejo de errores
 
   async function fetchProducts() {
     const data = await apiProduct.getProducts(includeInactive); // Traemos los productos
     setProducts(data); // Los guardamos en products
-  }
-
-  async function loadProducts() {
-    try {
-      setLoading(true);
-      setError(null);
-
-      await fetchProducts();
-    } catch (error) {
-      const apiError = getApiError(error);
-
-      setError(apiError);
-      dispatch(showError(apiError.message));
-    } finally {
-      setLoading(false); // Indicamos en el estado de loading que no esta cargando
-    }
   }
 
   async function createProduct(formData) {
@@ -108,9 +92,33 @@ export function useProducts(includeInactive = false) {
     }
   }
 
+  // Carga inicial
   useEffect(() => {
+    let ignore = false; // Evita guardar la respuesta si el componente ya no está
+
+    async function loadProducts() {
+      try {
+        const data = await apiProduct.getProducts(includeInactive);
+
+        if (!ignore) setProducts(data);
+      } catch (error) {
+        if (ignore) return;
+
+        const apiError = getApiError(error);
+
+        setError(apiError);
+        dispatch(showError(apiError.message));
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    }
+
     loadProducts();
-  }, [includeInactive]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [includeInactive, dispatch]);
 
   return {
     products,

@@ -246,6 +246,7 @@ function ProductDetailPage() {
       </div>
 
       <ReviewList
+        key={productId}
         productId={productId}
         user={user}
       />

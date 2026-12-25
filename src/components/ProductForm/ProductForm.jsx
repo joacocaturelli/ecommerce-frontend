@@ -26,23 +26,14 @@ function ProductForm({ product }) {
 
   const [loading, setLoading] = useState(false);
 
-  const [name, setName] = useState("");
-  const [stock, setStock] = useState("");
-  const [description, setDescription] = useState("");
-  const [price, setPrice] = useState("");
+  const [name, setName] = useState(product?.name ?? "");
+  const [stock, setStock] = useState(product?.stock ?? "");
+  const [description, setDescription] = useState(product?.description ?? "");
+  const [price, setPrice] = useState(product?.price ?? "");
   const [imageFile, setImageFile] = useState(null);
   const [imageError, setImageError] = useState(null);
 
   const nameInputRef = useRef(null);
-
-  useEffect(() => {
-    if (product) {
-      setName(product.name);
-      setStock(product.stock);
-      setDescription(product.description ?? "");
-      setPrice(product.price);
-    }
-  }, [product]);
 
   useEffect(() => {
     nameInputRef.current?.focus();
@@ -91,8 +82,8 @@ function ProductForm({ product }) {
       }
 
       navigate("/admin/products");
-    } catch (error) {
-      console.log(error);
+    } catch {
+      // useProducts ya muestra el error; el formulario se queda abierto
     } finally {
       setLoading(false);
     }
