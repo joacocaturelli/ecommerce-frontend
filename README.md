@@ -1,204 +1,107 @@
-# Full Stack E-commerce — Frontend
+# Mi Tiendita Online — Frontend
 
-Frontend de una aplicación para un sistema de e-commerce desarrollada con **React**, **Vite** y **Redux Toolkit**.
+Tienda de ropa Full Stack con catálogo, carrito, pago con Stripe y panel de administración. Este repositorio contiene la web, hecha con **React**, **Vite** y **Redux Toolkit**.
 
-La aplicación permite gestionar productos, usuarios, carrito, wishlist, pedidos, reseñas y pagos mediante una interfaz responsive adaptada a dispositivos móviles y escritorio.
+**[Ver la tienda](https://mitienditaonline.netlify.app)** · [Repositorio del backend](https://github.com/joacocaturelli/ecommerce-api) · [Documentación de la API](https://backend-e-commerce-keoz.onrender.com/api/docs)
 
-## Demo
+![Portada de la tienda](docs/capturas/portada.webp)
 
-**Aplicación desplegada:**
+## Pruébala en un minuto
 
-https://mitienditaonline.netlify.app
+1. Abre la [tienda](https://mitienditaonline.netlify.app). El servidor es gratuito y se duerme: la primera carga puede tardar cerca de un minuto.
+2. En **Iniciar sesión**, pulsa **Entrar como demo**. No hace falta registrarse.
+3. Añade algo al carrito y paga con la tarjeta de prueba de Stripe: `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC. **No se cobra nada.**
 
-### Repositorios relacionados
+La cuenta demo permite comprar y guardar favoritos, pero no cambiar su perfil ni escribir reseñas. Tampoco da acceso al panel de administración, que puedes ver en las capturas.
 
-Este repositorio forma parte de una aplicación Full Stack desarrollada conjuntamente con un backend independiente.
+## Capturas
 
-- **Backend:** https://github.com/joacocaturelli/ecommerce-api
-- **Documentación API:** https://backend-e-commerce-keoz.onrender.com/api/docs
+### Móvil
+
+| Catálogo | Producto | Carrito en modo oscuro |
+|---|---|---|
+| ![Catálogo en móvil](docs/capturas/movil-catalogo.webp) | ![Producto en móvil](docs/capturas/movil-producto.webp) | ![Carrito en móvil](docs/capturas/movil-carrito-oscuro.webp) |
+
+### Modo oscuro
+
+![Catálogo en modo oscuro](docs/capturas/catalogo-oscuro.webp)
+
+### Panel de administración
+
+| Resumen | Usuarios |
+|---|---|
+| ![Resumen del panel](docs/capturas/panel-resumen.webp) | ![Gestión de usuarios](docs/capturas/panel-usuarios.webp) |
+
+![Gestión de productos](docs/capturas/panel-productos-oscuro.webp)
+
+Los usuarios y pedidos que aparecen en las capturas son inventados.
 
 ## Funcionalidades
 
-- Registro e inicio de sesión.
-- Autenticación y autorización.
-- Gestión de productos.
-- Búsqueda y visualización de productos.
-- Carrito de compra.
-- Wishlist.
-- Gestión de pedidos.
-- Sistema de reseñas.
-- Checkout mediante Stripe.
-- Panel de administración.
-- CRUD de productos para administradores.
-- Protección de rutas.
-- Notificaciones mediante middleware de Redux.
-- Gestión de estados globales con Redux Toolkit.
-- Diseño responsive.
-- Modo claro y modo oscuro.
+**Tienda**
 
-## Tecnologías utilizadas
+- Catálogo con búsqueda, categorías y orden.
+- Carrito y lista de deseos.
+- Pago con Stripe e historial de pedidos.
+- Reseñas con estrellas.
+- Registro, perfil editable y cuenta demo.
+- Diseño adaptado a móvil y modo oscuro.
 
-### Frontend
+**Panel de administración**
 
-- React
-- JavaScript
-- Vite
-- Redux Toolkit
-- React Router
-- Axios
-- CSS Modules
-- HTML5
-- CSS3
+- **Resumen:** ingresos, totales y productos con poco stock.
+- **Productos:** crear, editar, activar, desactivar y borrar.
+- **Usuarios:** crear, editar, cambiar el rol y borrar.
+- **Reseñas:** buscar, filtrar y borrar.
+- **Pedidos:** buscar, ver el detalle y cancelar los pendientes.
 
-### Integraciones
+## Tecnologías
 
-- Stripe
-- Cloudinary
-- API REST desarrollada con Node.js y Express
+React 19, Vite, Redux Toolkit, React Router, Axios y CSS Modules. La web está desplegada en Netlify.
 
-## Gestión del estado
+## Decisiones técnicas
 
-La aplicación utiliza **Redux Toolkit** para gestionar el estado global.
+- **Sesión en una cookie HTTP-only.** El código de la página no puede leer el token, así que un script malicioso tampoco.
+- **La API se sirve desde el mismo dominio.** Netlify, y Vite en desarrollo, redirigen `/api` al backend. Así la cookie funciona también en navegadores que bloquean las de terceros.
+- **Redux solo para lo que se comparte,** como la sesión, el carrito o los avisos. Lo que usa una sola pantalla vive en ella o en un hook propio.
+- **Las ventanas usan `<dialog>`,** que ya resuelve el foco, la tecla Escape y el bloqueo del fondo sin librerías.
+- **Los colores son variables CSS,** de modo que el modo oscuro no duplica estilos.
 
-Entre los principales estados gestionados se encuentran:
-
-- Autenticación.
-- Carrito.
-- Wishlist.
-- Pedidos.
-- Notificaciones.
-
-También se utilizan hooks personalizados para encapsular lógica reutilizable y simplificar los componentes.
-
-## Arquitectura de componentes
-
-La aplicación está organizada siguiendo una estructura modular:
+## Estructura
 
 ```text
 src/
-├── api/
-├── components/
-├── hooks/
-├── pages/
-├── routes/
-├── store/
-├── styles/
-└── main.jsx
+├── api/          Llamadas al backend
+├── components/   Piezas reutilizables
+├── hooks/        Lógica compartida entre pantallas
+├── pages/        Una carpeta por pantalla
+├── router/       Rutas públicas, privadas y de administrador
+├── store/        Estado global con Redux Toolkit
+├── styles/       Estilos globales y compartidos
+└── utils/        Funciones de apoyo
 ```
-
-### Componentes
-
-Los componentes reutilizables incluyen elementos como:
-
-- Botones.
-- Formularios.
-- Cards de productos.
-- Modales.
-- Navegación.
-- Componentes de autenticación.
-- Componentes relacionados con carrito y wishlist.
-
-### Páginas principales
-
-La aplicación incluye diferentes vistas para:
-
-- Inicio.
-- Productos.
-- Detalle de producto.
-- Carrito.
-- Wishlist.
-- Pedidos.
-- Perfil de usuario.
-- Autenticación.
-- Panel de administración.
-- Gestión de productos.
-
-## Autenticación y rutas protegidas
-
-El frontend implementa rutas protegidas para controlar el acceso a determinadas funcionalidades.
-
-Las rutas administrativas requieren permisos de administrador, mientras que las funcionalidades relacionadas con usuarios autenticados requieren una sesión válida.
-
-La autenticación se gestiona mediante el backend utilizando JWT y cookies HTTP-only.
-
-## Responsive Design
-
-La interfaz está desarrollada siguiendo un enfoque responsive para adaptarse a:
-
-- Escritorio.
-- Tablets.
-- Dispositivos móviles.
-
-Se utilizan **CSS Modules** y técnicas de diseño responsive para mantener una interfaz consistente en diferentes tamaños de pantalla.
 
 ## Instalación
 
-### 1. Clonar el repositorio
+Necesitas Node.js 24 y el [backend](https://github.com/joacocaturelli/ecommerce-api) arrancado en `http://localhost:3000`.
 
 ```bash
 git clone https://github.com/joacocaturelli/ecommerce-frontend.git
-cd projectFrontEnd---React
-```
-
-### 2. Instalar dependencias
-
-```bash
+cd ecommerce-frontend
 npm install
-```
-
-### 3. Configurar las variables de entorno
-
-No hace falta ninguna para empezar: en desarrollo, Vite redirige `/api` a `http://localhost:3000`, donde debe estar arrancado el backend.
-
-Si tu backend usa otra dirección, copia `.env.example` como `.env` y cambia `API_PROXY_TARGET`.
-
-### 4. Ejecutar el proyecto
-
-Modo desarrollo:
-
-```bash
 npm run dev
 ```
 
-La aplicación estará disponible en la URL indicada por Vite.
+No hace falta configurar nada más. Si tu backend usa otra dirección, copia `.env.example` como `.env` y cambia `API_PROXY_TARGET`.
 
-### 5. Crear una versión para producción
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Arranca la web en desarrollo |
+| `npm run lint` | Revisa el código con ESLint |
+| `npm run build` | Genera la versión de producción |
 
-```bash
-npm run build
-```
+GitHub Actions ejecuta el lint y el build en cada pull request.
 
-## Arquitectura Full Stack
+## Sobre el proyecto
 
-El frontend se comunica con una API REST desarrollada con Node.js y Express.
-
-```text
-┌─────────────────────┐
-│       React         │
-│      Frontend       │
-└──────────┬──────────┘
-           │
-           │ Axios / HTTP
-           ↓
-┌─────────────────────┐
-│     Node.js +       │
-│       Express       │
-└──────────┬──────────┘
-           │
-           ├───────────────┐
-           ↓               ↓
-┌─────────────────┐  ┌───────────────┐
-│ PostgreSQL +    │  │    MongoDB    │
-│ Prisma          │  │               │
-└─────────────────┘  └───────────────┘
-
-           │
-           ├── Stripe
-           └── Cloudinary
-```
-
-## Estado del proyecto
-
-Proyecto desarrollado como parte de mi formación como **Full Stack Developer**, utilizando React, JavaScript, Node.js, Express, bases de datos SQL y NoSQL e integraciones con servicios externos.
-
-La aplicación se encuentra desplegada y funcional.
+Nació como proyecto del bootcamp de Desarrollo Web Full Stack de The Bridge y lo he seguido mejorando después.
