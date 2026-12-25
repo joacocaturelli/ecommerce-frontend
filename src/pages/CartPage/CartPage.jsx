@@ -77,8 +77,7 @@ function CartPage() {
 
           {loading && (
             <StatusMessage
-              title="Cargando productos..."
-              description="Esperando respuesta del backend..."
+              title="Cargando tu carrito..."
             />
           )}
 

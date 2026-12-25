@@ -27,6 +27,17 @@ export const addProductThunk = createAsyncThunk(
   },
 );
 
+export const updateQuantityThunk = createAsyncThunk(
+  "cart/updateQuantity",
+  async ({ productId, quantity }, { rejectWithValue }) => {
+    try {
+      return await apiCart.updateProductQuantity(productId, quantity);
+    } catch (error) {
+      return rejectWithValue(getApiError(error));
+    }
+  },
+);
+
 export const removeProductThunk = createAsyncThunk(
   "cart/removeProduct",
   async (productId, { rejectWithValue }) => {
@@ -52,12 +63,15 @@ export const checkoutThunk = createAsyncThunk("cart/checkout", async (_, { rejec
   }
 });
 
+const findItem = (state, productId) => state.items.find((item) => item.product.id === productId);
+
 const cartSlice = createSlice({
   name: "cart",
   initialState: {
     items: [],
     loading: false, // Carga inicial del carrito
-    updating: false, // Añadir, eliminar o checkout en curso
+    updating: false, // Añadir, cambiar cantidad, eliminar o checkout en curso
+    addingId: null, // Producto que se está añadiendo
     error: null, // Solo errores al cargar el carrito
   },
   reducers: {
@@ -82,20 +96,56 @@ const cartSlice = createSlice({
         state.error = action.payload;
       })
 
-      // Añadir, eliminar y checkout usan 'updating' y no guardan 'error':
+      // Añadir, cambiar cantidad, eliminar y checkout usan 'updating' y no guardan 'error':
       // el fallo se avisa con un toast (toastMiddleware) y el carrito sigue visible
 
       // AddProduct
-      .addCase(addProductThunk.pending, (state) => {
+      .addCase(addProductThunk.pending, (state, action) => {
         state.updating = true;
+        state.addingId = action.meta.arg.productId;
       })
       .addCase(addProductThunk.fulfilled, (state, action) => {
         state.updating = false;
+        state.addingId = null;
         state.error = null;
         state.items = action.payload;
       })
       .addCase(addProductThunk.rejected, (state) => {
         state.updating = false;
+        state.addingId = null;
+      })
+
+      // UpdateQuantity: la cantidad cambia al momento y, si falla, vuelve a la anterior
+      .addCase(updateQuantityThunk.pending, (state, action) => {
+        const { productId, quantity } = action.meta.arg;
+        const item = findItem(state, productId);
+
+        state.updating = true;
+
+        if (item) {
+          item.previousQuantity = item.quantity;
+          item.quantity = quantity;
+        }
+      })
+      .addCase(updateQuantityThunk.fulfilled, (state, action) => {
+        const item = findItem(state, action.meta.arg.productId);
+
+        state.updating = false;
+
+        if (item) {
+          item.quantity = action.payload.quantity;
+          delete item.previousQuantity;
+        }
+      })
+      .addCase(updateQuantityThunk.rejected, (state, action) => {
+        const item = findItem(state, action.meta.arg.productId);
+
+        state.updating = false;
+
+        if (item?.previousQuantity) {
+          item.quantity = item.previousQuantity;
+          delete item.previousQuantity;
+        }
       })
 
       // RemoveProduct

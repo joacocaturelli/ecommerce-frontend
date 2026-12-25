@@ -27,7 +27,7 @@ function ProductList({ products, cart = false }) {
   }
 
   return (
-    <section className={styles.list}>
+    <section className={cart ? styles.rows : styles.list}>
       {products.map((item) => (
         cart
           ? (
