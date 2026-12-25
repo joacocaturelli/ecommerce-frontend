@@ -13,6 +13,14 @@ export async function addProductToCart(productId, quantity) {
   return response.data.data;
 }
 
+export async function updateProductQuantity(productId, quantity) {
+  const response = await apiClient.put("/cart/items", {
+    productId,
+    quantity,
+  });
+  return response.data.data;
+}
+
 export async function removeProductToCart(productId) {
   const response = await apiClient.delete("/cart/items", {
     data: { productId },

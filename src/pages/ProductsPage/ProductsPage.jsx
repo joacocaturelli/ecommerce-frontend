@@ -1,16 +1,21 @@
+import { useMemo, useState } from "react";
 import {
-  useState,
-  useRef,
-  useEffect,
-  useMemo
-} from "react";
+  useLocation,
+  useNavigationType,
+  useSearchParams
+} from "react-router-dom";
 import { useProducts } from "../../hooks/useProducts.js";
 import ProductGrid from "../../components/ProductGrid/ProductGrid.jsx";
+import ProductGridSkeleton from "../../components/ProductGrid/ProductGridSkeleton.jsx";
 import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import styles from "./ProductsPage.module.css";
 
+const DEFAULT_SORT = "name";
+
 function ProductsPage() {
-  const inputRef = useRef(null);
+  const { key: locationKey } = useLocation();
+  const navigationType = useNavigationType();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const {
     products,
@@ -18,8 +23,35 @@ function ProductsPage() {
     error
   } = useProducts();
 
-  const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("name");
+  // La búsqueda y el orden se copian en la dirección para no perderlos al volver
+  const urlSearch = searchParams.get("q") ?? "";
+  const urlSort = searchParams.get("orden") ?? DEFAULT_SORT;
+
+  const [search, setSearch] = useState(urlSearch);
+  const [sortBy, setSortBy] = useState(urlSort);
+  const [syncedKey, setSyncedKey] = useState(locationKey);
+
+  // Enlace "Colección" o botones del navegador sin salir de esta página.
+  // Los cambios que hacemos nosotros al escribir son siempre REPLACE
+  if (locationKey !== syncedKey) {
+    setSyncedKey(locationKey);
+
+    if (navigationType !== "REPLACE") {
+      setSearch(urlSearch);
+      setSortBy(urlSort);
+    }
+  }
+
+  function updateFilters(newSearch, newSort) {
+    setSearch(newSearch);
+    setSortBy(newSort);
+
+    const params = {};
+    if (newSearch) params.q = newSearch;
+    if (newSort !== DEFAULT_SORT) params.orden = newSort;
+
+    setSearchParams(params, { replace: true, preventScrollReset: true });
+  }
 
   const visibleProducts = useMemo(() => {
     return products
@@ -41,10 +73,6 @@ function ProductsPage() {
       });
   }, [products, search, sortBy]);
 
-  useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
-
   return (
     <main className="page">
       <section className={styles.hero}>
@@ -63,14 +91,13 @@ function ProductsPage() {
           </label>
 
           <input
-            ref={inputRef}
             className={styles.input}
             type="search"
             id="search"
             placeholder="Buscar productos..."
             value={search}
             onChange={(event) =>
-              setSearch(event.target.value)
+              updateFilters(event.target.value, sortBy)
             }
           />
 
@@ -87,7 +114,7 @@ function ProductsPage() {
             className={styles.select}
             value={sortBy}
             onChange={(event) =>
-              setSortBy(event.target.value)
+              updateFilters(search, event.target.value)
             }
           >
             <option value="name">
@@ -108,10 +135,7 @@ function ProductsPage() {
 
 
       {loading && (
-        <StatusMessage
-          title="Cargando productos..."
-          description="Esperando respuesta del backend..."
-        />
+        <ProductGridSkeleton />
       )}
 
 

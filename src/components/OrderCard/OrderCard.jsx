@@ -1,4 +1,5 @@
 import { formatPrice } from '../../utils/formatPrice'
+import { getOrderStatus } from '../../utils/orderStatus'
 import styles from './OrderCard.module.css'
 
 function OrderCard({ order }) {
@@ -11,7 +12,7 @@ function OrderCard({ order }) {
           <h2>Pedido #{order.id}</h2>
 
           <p className={styles.status}>
-            Estado: {order.status}
+            Estado: {getOrderStatus(order.status)}
           </p>
         </div>
 

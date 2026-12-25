@@ -4,11 +4,15 @@ import { getApiError } from "../utils/apiError";
 import { showError } from "../store/features/toastSlice";
 import * as apiProduct from "../api/products";
 
+// Última lista del catálogo público. Al volver atrás se pinta al momento,
+// que es lo que permite recuperar la posición, y se actualiza por detrás
+let cachedCatalog = null;
+
 export function useProducts(includeInactive = false) {
   const dispatch = useDispatch();
 
-  const [products, setProducts] = useState([]); // Estado para el array de productos
-  const [loading, setLoading] = useState(true); // Estado para Loading
+  const [products, setProducts] = useState(() => (includeInactive ? [] : (cachedCatalog ?? []))); // Estado para el array de productos
+  const [loading, setLoading] = useState(() => includeInactive || !cachedCatalog); // Estado para Loading
   const [error, setError] = useState(null); // Estado para el manejo de errores
 
   async function fetchProducts() {
@@ -100,13 +104,15 @@ export function useProducts(includeInactive = false) {
       try {
         const data = await apiProduct.getProducts(includeInactive);
 
+        if (!includeInactive) cachedCatalog = data;
         if (!ignore) setProducts(data);
       } catch (error) {
         if (ignore) return;
 
         const apiError = getApiError(error);
 
-        setError(apiError);
+        // Con una lista ya en pantalla basta el aviso: no la ocultamos
+        if (includeInactive || !cachedCatalog) setError(apiError);
         dispatch(showError(apiError.message));
       } finally {
         if (!ignore) setLoading(false);

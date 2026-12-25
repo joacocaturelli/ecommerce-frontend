@@ -1,26 +1,11 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
-import { addProductThunk } from '../../store/features/cartSlice'
-import Button from '../Button/Button'
+import { Link } from 'react-router-dom'
+import ButtonAddToCart from '../ButtonAddToCart/ButtonAddToCart'
 import ButtonWishlist from '../ButtonWishlist/ButtonWishlist'
 import { formatPrice } from '../../utils/formatPrice'
 import styles from './ProductCard.module.css'
 
 function ProductCard({ product }) {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-
-  const { user } = useSelector((state) => state.auth)
-
   const productId = product.id
-
-  function handleAddToCart() {
-    dispatch(addProductThunk({ productId, quantity: 1 }))
-  }
-
-  function handleNavigate() {
-    navigate('/login')
-  }
 
   return (
     <article className={styles.card}>
@@ -57,13 +42,7 @@ function ProductCard({ product }) {
           {formatPrice(product.price)}
         </h3>
 
-        <Button
-          onClick={user ? handleAddToCart : handleNavigate}
-          size="small"
-          disabled={product.stock <= 0}
-        >
-          Añadir al carrito
-        </Button>
+        <ButtonAddToCart product={product} size="small" />
       </div>
     </article>
   )

@@ -1,24 +1,11 @@
-import { useDispatch } from 'react-redux'
-import { addProductThunk } from '../../store/features/cartSlice'
 import { Link } from 'react-router-dom'
-import Button from '../Button/Button'
+import ButtonAddToCart from '../ButtonAddToCart/ButtonAddToCart'
 import ButtonWishlist from '../ButtonWishlist/ButtonWishlist'
 import { formatPrice } from '../../utils/formatPrice'
 import styles from './ProductCardWish.module.css'
 
 function ProductCardWish({ product }) {
-  const dispatch = useDispatch()
-
   const productId = product.id
-
-  function handleAddToCart() {
-    dispatch(
-      addProductThunk({
-        productId,
-        quantity: 1
-      })
-    )
-  }
 
   return (
     <article className={styles.card}>
@@ -66,13 +53,7 @@ function ProductCardWish({ product }) {
           {formatPrice(product.price)}
         </h3>
 
-        <Button
-          onClick={handleAddToCart}
-          size="small"
-          disabled={product.stock <= 0}
-        >
-          Añadir al carrito
-        </Button>
+        <ButtonAddToCart product={product} size="small" />
       </div>
 
     </article>
