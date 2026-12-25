@@ -1,14 +1,8 @@
 import ProductCard from "../ProductCard/ProductCard";
-import ProductCardAdmin from "../ProductCardAdmin/ProductCardAdmin";
 import StatusMessage from "../StatusMessage/StatusMessage";
 import styles from './ProductGrid.module.css'
 
-function ProductGrid({
-  products,
-  admin = false,
-  deactivateProduct,
-  activateProduct
-}) {
+function ProductGrid({ products }) {
 
   if (products.length === 0) {
     return (
@@ -23,21 +17,12 @@ function ProductGrid({
 
   return (
     <section className={styles.grid}>
-      {products.map((product) =>
-        admin ? (
-          <ProductCardAdmin
-            key={product.id}
-            product={product}
-            deactivateProduct={deactivateProduct}
-            activateProduct={activateProduct}
-          />
-        ) : (
-          <ProductCard
-            key={product.id}
-            product={product}
-          />
-        )
-      )}
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+        />
+      ))}
     </section>
   )
 }

@@ -15,6 +15,10 @@ import ProfilePage from "../pages/ProfilePage/ProfilePage";
 import AdminPage from "../pages/AdminPage/AdminPage";
 import AdminProductPage from "../pages/AdminProductPage/AdminProductPage";
 import AdminProductFormPage from "../pages/AdminProductFormPage/AdminProductFormPage";
+import AdminUsersPage from "../pages/AdminUsersPage/AdminUsersPage";
+import AdminReviewsPage from "../pages/AdminReviewsPage/AdminReviewsPage";
+import AdminOrdersPage from "../pages/AdminOrdersPage/AdminOrdersPage";
+import AdminOrderPage from "../pages/AdminOrderPage/AdminOrderPage";
 import PrivateRoute from "../components/PrivateRoute/PrivateRoute";
 
 const router = createBrowserRouter([
@@ -111,6 +115,34 @@ const router = createBrowserRouter([
         element: 
         <PrivateRoute requiredRole={'ADMIN'}>
           <AdminProductFormPage />
+        </PrivateRoute>
+      },
+      {
+        path: "/admin/users",
+        element: 
+        <PrivateRoute requiredRole={'ADMIN'}>
+          <AdminUsersPage />
+        </PrivateRoute>
+      },
+      {
+        path: "/admin/reviews",
+        element: 
+        <PrivateRoute requiredRole={'ADMIN'}>
+          <AdminReviewsPage />
+        </PrivateRoute>
+      },
+      {
+        path: "/admin/orders",
+        element: 
+        <PrivateRoute requiredRole={'ADMIN'}>
+          <AdminOrdersPage />
+        </PrivateRoute>
+      },
+      {
+        path: "/admin/orders/:orderId",
+        element: 
+        <PrivateRoute requiredRole={'ADMIN'}>
+          <AdminOrderPage />
         </PrivateRoute>
       },
     ],
