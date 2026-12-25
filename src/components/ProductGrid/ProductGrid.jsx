@@ -14,8 +14,8 @@ function ProductGrid({
     return (
       <section className={`${styles.grid} ${styles.empty}`}>
         <StatusMessage
-          title="No se ha encontrado ningún producto con ese nombre..."
-          description="Prueba buscando algún otro producto"
+          title="No se ha encontrado ningún producto"
+          description="Prueba con otra búsqueda o categoría"
         />
       </section>
     )

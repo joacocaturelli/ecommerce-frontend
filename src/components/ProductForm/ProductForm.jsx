@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useProducts } from "../../hooks/useProducts";
+import { CATEGORIES } from "../../utils/categories";
 import Button from "../Button/Button";
 import styles from "./ProductForm.module.css";
 
@@ -30,6 +31,7 @@ function ProductForm({ product }) {
   const [stock, setStock] = useState(product?.stock ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
   const [price, setPrice] = useState(product?.price ?? "");
+  const [category, setCategory] = useState(product?.category ?? "");
   const [imageFile, setImageFile] = useState(null);
   const [imageError, setImageError] = useState(null);
 
@@ -70,6 +72,7 @@ function ProductForm({ product }) {
       formData.append("description", description);
       formData.append("price", price);
       formData.append("stock", stock);
+      formData.append("category", category);
 
       if (imageFile) {
         formData.append("imageUrl", imageFile);
@@ -128,6 +131,31 @@ function ProductForm({ product }) {
             disabled={loading}
             rows="5"
           />
+        </label>
+
+        <label className={styles.field}>
+          <span className={styles.label}>
+            Categoría
+          </span>
+
+          <select
+            className={styles.input}
+            name="category"
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+            disabled={loading}
+            required
+          >
+            <option value="" disabled>
+              Elige una categoría
+            </option>
+
+            {CATEGORIES.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
         </label>
 
         <div className={styles.row}>

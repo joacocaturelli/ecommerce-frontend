@@ -126,6 +126,51 @@
 
 
 /* =========================
+   CATEGORÍAS
+========================= */
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+}
+
+.category {
+  min-height: 44px;
+
+  padding: 0 1rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: var(--font-sm);
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.category:hover {
+  border-color: var(--color-primary);
+}
+
+.category:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.category[aria-pressed="true"] {
+  border-color: var(--color-primary);
+
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+
+/* =========================
    ACCESSIBILITY
 ========================= */
 
@@ -175,5 +220,23 @@
   .input,
   .select {
     width: 100%;
+  }
+
+  /* Una sola fila que se desliza, de borde a borde de la pantalla:
+     compensa el margen de la página y el de esta sección */
+  .categories {
+    --edge: calc(2 * var(--padding-page-mobile));
+
+    flex-wrap: nowrap;
+
+    margin: 0 calc(-1 * var(--edge));
+    padding: 4px var(--edge);
+
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category {
+    flex-shrink: 0;
   }
 }

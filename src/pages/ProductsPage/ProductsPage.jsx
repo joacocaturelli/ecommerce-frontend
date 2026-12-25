@@ -8,6 +8,7 @@ import { useProducts } from "../../hooks/useProducts.js";
 import ProductGrid from "../../components/ProductGrid/ProductGrid.jsx";
 import ProductGridSkeleton from "../../components/ProductGrid/ProductGridSkeleton.jsx";
 import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
+import { CATEGORIES } from "../../utils/categories.js";
 import styles from "./ProductsPage.module.css";
 
 const DEFAULT_SORT = "name";
@@ -22,6 +23,9 @@ function ProductsPage() {
     loading,
     error
   } = useProducts();
+
+  // La categoría solo cambia con un clic, así que basta con leerla de la dirección
+  const category = CATEGORIES.find(({ slug }) => slug === searchParams.get("categoria"));
 
   // La búsqueda y el orden se copian en la dirección para no perderlos al volver
   const urlSearch = searchParams.get("q") ?? "";
@@ -42,11 +46,12 @@ function ProductsPage() {
     }
   }
 
-  function updateFilters(newSearch, newSort) {
+  function updateFilters(newSearch, newSort, newCategory = category) {
     setSearch(newSearch);
     setSortBy(newSort);
 
     const params = {};
+    if (newCategory) params.categoria = newCategory.slug;
     if (newSearch) params.q = newSearch;
     if (newSort !== DEFAULT_SORT) params.orden = newSort;
 
@@ -56,6 +61,7 @@ function ProductsPage() {
   const visibleProducts = useMemo(() => {
     return products
       .filter((product) =>
+        (!category || product.category === category.value) &&
         product.name
           .toLowerCase()
           .includes(search.toLowerCase())
@@ -71,7 +77,7 @@ function ProductsPage() {
 
         return a.name.localeCompare(b.name);
       });
-  }, [products, search, sortBy]);
+  }, [products, search, sortBy, category]);
 
   return (
     <main className="page">
@@ -130,6 +136,24 @@ function ProductsPage() {
             </option>
           </select>
 
+        </div>
+
+        <div
+          className={styles.categories}
+          role="group"
+          aria-label="Categorías"
+        >
+          {[undefined, ...CATEGORIES].map((option) => (
+            <button
+              key={option?.value ?? "all"}
+              type="button"
+              className={styles.category}
+              aria-pressed={option === category}
+              onClick={() => updateFilters(search, sortBy, option ?? null)}
+            >
+              {option?.label ?? "Todo"}
+            </button>
+          ))}
         </div>
       </section>
 
