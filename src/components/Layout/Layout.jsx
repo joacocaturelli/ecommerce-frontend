@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getWishlistThunk } from "../../store/features/wishlistSlice";
 import { getCartThunk } from "../../store/features/cartSlice";
 import { getMeThunk } from "../../store/features/authSlice";
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Header from "../Header/Header";
 import ServerNotice from "../ServerNotice/ServerNotice";
@@ -39,6 +39,9 @@ function Layout() {
       <Footer />
 
       <Toast />
+
+      {/* Vuelve arriba al cambiar de página */}
+      <ScrollRestoration />
     </div>
   );
 }
