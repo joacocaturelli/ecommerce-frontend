@@ -1,7 +1,21 @@
 import { Link } from "react-router-dom";
+import ProductGrid from "../../components/ProductGrid/ProductGrid";
+import ProductGridSkeleton from "../../components/ProductGrid/ProductGridSkeleton";
+import { useProducts } from "../../hooks/useProducts";
+import { CATEGORIES } from "../../utils/categories";
 import styles from "./HomePage.module.css";
 
+const NEWS_COUNT = 4;
+
 function HomePage() {
+  const { products, loading } = useProducts();
+
+  const available = products
+    .filter((product) => product.stock > 0)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  const news = available.slice(0, NEWS_COUNT);
+
   return (
     <main className="page">
       <section className={styles.hero}>
@@ -60,6 +74,49 @@ function HomePage() {
         </div>
 
       </section>
+
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Categorías</h2>
+
+        <div className={styles.categories}>
+          {CATEGORIES.map(({ value, slug, label }) => {
+            const image = available.find((product) => product.category === value)?.imageUrl;
+
+            return (
+              <Link
+                key={value}
+                to={`/products?categoria=${slug}`}
+                className={styles.category}
+              >
+                <span className={styles.categoryImage}>
+                  {image && <img src={image} alt="" loading="lazy" />}
+                </span>
+
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+
+      {/* Si no se pueden cargar, la portada sigue sirviendo sin ellas */}
+      {(loading || news.length > 0) && (
+        <section className={styles.news}>
+          <div className={styles.newsHeader}>
+            <h2 className={styles.sectionTitle}>Novedades</h2>
+
+            <Link to="/products" className={styles.newsLink}>
+              Ver todo
+            </Link>
+          </div>
+
+          {loading
+            ? <ProductGridSkeleton count={NEWS_COUNT} />
+            : <ProductGrid products={news} />}
+        </section>
+      )}
 
 
       <section className={styles.bottomSection}>
