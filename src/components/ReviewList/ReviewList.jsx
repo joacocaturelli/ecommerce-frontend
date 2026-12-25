@@ -78,15 +78,21 @@ function ReviewList({ productId, user }) {
               <div className={styles.reviewHeader}>
                 <StarRating rating={userReview.rating} />
 
-                <button
-                  type="button"
-                  className={styles.deleteButton}
-                  onClick={deleteReview}
-                  disabled={revSubmitting}
-                  aria-label="Eliminar review"
-                >
-                  Eliminar
-                </button>
+                <span className={styles.author}>
+                  Tu review
+                </span>
+
+                {!user.isDemo && (
+                  <button
+                    type="button"
+                    className={styles.deleteButton}
+                    onClick={deleteReview}
+                    disabled={revSubmitting}
+                    aria-label="Eliminar review"
+                  >
+                    Eliminar
+                  </button>
+                )}
               </div>
 
               <p className={styles.comment}>
@@ -104,7 +110,13 @@ function ReviewList({ productId, user }) {
                   className={styles.review}
                   key={review.userId}
                 >
-                  <StarRating rating={review.rating} />
+                  <div className={styles.reviewHeader}>
+                    <StarRating rating={review.rating} />
+
+                    <span className={styles.author}>
+                      {review.author}
+                    </span>
+                  </div>
 
                   <p className={styles.comment}>
                     {review.comment}

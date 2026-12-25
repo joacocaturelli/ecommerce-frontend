@@ -4,8 +4,6 @@ import { getApiError } from "../utils/apiError";
 import { showError } from "../store/features/toastSlice";
 import * as apiReview from "../api/reviews";
 
-const NOT_BUYER_MESSAGE = "Solo pueden opinar quienes han comprado este producto";
-
 export function useReviews(productId) {
   const dispatch = useDispatch();
 
@@ -32,9 +30,7 @@ export function useReviews(productId) {
       await action();
       await fetchReviews();
     } catch (error) {
-      const { status, message } = getApiError(error);
-
-      dispatch(showError(status === 403 ? NOT_BUYER_MESSAGE : message));
+      dispatch(showError(getApiError(error).message));
     } finally {
       setRevSubmitting(false);
     }

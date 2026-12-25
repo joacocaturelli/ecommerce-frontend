@@ -125,6 +125,23 @@
 
 
 /* =========================
+   AUTHOR
+========================= */
+
+.author {
+  min-width: 0;
+  margin-right: auto;
+
+  color: var(--color-text-muted);
+
+  font-size: var(--font-sm);
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================
    COMMENT
 ========================= */
 
@@ -223,6 +240,7 @@
   }
 
   .reviewHeader {
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
   }
 }
