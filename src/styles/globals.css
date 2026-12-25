@@ -89,6 +89,7 @@ button:hover {
 
   --color-background: var(--lemon-chiffon);
   --color-surface: #faf8d8;
+  --color-image: var(--color-surface); /* Fondo de las fotos */
   --color-card: #fffde5;
 
   --color-text: var(--prussian-blue);
@@ -159,6 +160,8 @@ button:hover {
 
   --color-background: var(--prussian-blue);
   --color-surface: var(--graphite);
+  /* Claro también en oscuro: las fotos son transparentes y las prendas negras se perdían */
+  --color-image: #cfccae;
   --color-card: #22231f;
 
   --color-text: var(--lemon-chiffon);

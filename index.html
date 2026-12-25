@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Antes de pintar nada: evita un destello claro al cargar en modo oscuro -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch {}
+    </script>
     <title>Mi Tiendita Online</title>
     <meta name="description" content="Tienda online de ropa, calzado y accesorios con una línea sobria y atemporal." />
 
