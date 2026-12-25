@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import Button from "../Button/Button"
 import styles from './ReviewForm.module.css'
 
@@ -7,6 +7,7 @@ const STARS = [1, 2, 3, 4, 5]
 
 function ReviewForm({ review, onCreate, onUpdate, user, submitting }) {
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [rating, setRating] = useState(review?.rating ?? 0)
   const [comment, setComment] = useState(review?.comment ?? '')
@@ -15,7 +16,7 @@ function ReviewForm({ review, onCreate, onUpdate, user, submitting }) {
     event.preventDefault()
 
     if (!user) {
-      navigate('/login')
+      navigate('/login', { state: { from: location } })
       return
     }
 
@@ -24,6 +25,14 @@ function ReviewForm({ review, onCreate, onUpdate, user, submitting }) {
     } else {
       await onCreate(rating, comment)
     }
+  }
+
+  if (user?.isDemo) {
+    return (
+      <p className={styles.hint}>
+        La cuenta demo no puede publicar reviews.
+      </p>
+    )
   }
 
   return (

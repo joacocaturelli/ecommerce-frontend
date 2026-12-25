@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   addToWishlistThunk,
   removeFromWishlistThunk,
@@ -10,6 +10,7 @@ import styles from "./ButtonWishlist.module.css";
 function ButtonWishlist({ product }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { user } = useSelector((state) => state.auth);
   const { items } = useSelector((state) => state.wishlist);
@@ -18,7 +19,7 @@ function ButtonWishlist({ product }) {
 
   function handleAddToWish() {
     if (!user) {
-      navigate("/login");
+      navigate("/login", { state: { from: location } });
       return;
     }
 

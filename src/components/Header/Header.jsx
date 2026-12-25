@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import {
@@ -13,6 +13,7 @@ import styles from "./Header.module.css";
 function Header() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -61,7 +62,11 @@ function Header() {
   }
 
   function handleLogin() {
-    navigate("/login");
+    const isAuthPage = ["/login", "/register"].includes(location.pathname);
+
+    navigate("/login", {
+      state: isAuthPage ? location.state : { from: location }
+    });
     setMenuOpen(false);
   }
 

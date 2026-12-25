@@ -3,8 +3,14 @@
 // -  Reducers: Las funciones lógicas que dictan cómo debe cambiar el estado en respuesta a una acción determinada.
 // -  Actions: Los eventos o disparadores que ejecutan los reducers.
 
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { loginUser, registerUser, getMe, logOut } from "../../api/auth";
+import {
+  createSlice,
+  createAsyncThunk,
+  isFulfilled,
+  isPending,
+  isRejected,
+} from "@reduxjs/toolkit";
+import { loginDemo, loginUser, registerUser, getMe, logOut } from "../../api/auth";
 import { getApiError } from "../../utils/apiError";
 
 export const registerThunk = createAsyncThunk(
@@ -25,6 +31,17 @@ export const loginThunk = createAsyncThunk(
     try {
       const data = await loginUser(credentials);
       return data;
+    } catch (error) {
+      return rejectWithValue(getApiError(error));
+    }
+  },
+);
+
+export const loginDemoThunk = createAsyncThunk(
+  "auth/loginDemo",
+  async (_, { rejectWithValue }) => {
+    try {
+      return await loginDemo();
     } catch (error) {
       return rejectWithValue(getApiError(error));
     }
@@ -64,6 +81,10 @@ const authSlice = createSlice({
       state.error = null;
       state.checkingAuth = false;
     },
+    // Tras editar el perfil
+    userUpdated: (state, action) => {
+      state.user = { ...state.user, ...action.payload };
+    },
     clearAuthError: (state) => {
       state.error = null;
     },
@@ -91,21 +112,6 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(registerThunk.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
-
-      // loginThunk
-      .addCase(loginThunk.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(loginThunk.fulfilled, (state, action) => {
-        state.loading = false;
-        state.error = null;
-        state.user = action.payload.user;
-      })
-      .addCase(loginThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
@@ -144,11 +150,26 @@ const authSlice = createSlice({
         if (action.payload?.status !== 401) {
           state.error = action.payload;
         }
+      })
+
+      // loginThunk y loginDemoThunk hacen lo mismo con la respuesta
+      .addMatcher(isPending(loginThunk, loginDemoThunk), (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addMatcher(isFulfilled(loginThunk, loginDemoThunk), (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.user = action.payload.user;
+      })
+      .addMatcher(isRejected(loginThunk, loginDemoThunk), (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       });
   },
 });
 
-export const { clearAuth, clearAuthError } = authSlice.actions;
+export const { clearAuth, clearAuthError, userUpdated } = authSlice.actions;
 
 export const selectIsAdmin = (state) => {
   return state.auth.user?.role === "ADMIN";

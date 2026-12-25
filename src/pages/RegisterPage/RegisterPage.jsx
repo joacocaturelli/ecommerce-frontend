@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { clearAuthError, registerThunk } from "../../store/features/authSlice";
+import PasswordInput from "../../components/PasswordInput/PasswordInput";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import Button from "../../components/Button/Button";
 import styles from "./RegisterPage.module.css";
 
 function RegisterPage() {
   const navigate = useNavigate();
+  const { state } = useLocation(); // El login lo usa para volver a donde estaba
   const dispatch = useDispatch();
 
   const emailInputRef = useRef(null);
@@ -53,7 +55,7 @@ function RegisterPage() {
     );
 
     if (registerThunk.fulfilled.match(result)) {
-      navigate("/login");
+      navigate("/login", { state });
     }
   }
 
@@ -127,23 +129,35 @@ function RegisterPage() {
               />
             </label>
 
-            <label className={styles.field}>
-              <span className={styles.label}>
+            <div className={styles.field}>
+              <label
+                htmlFor="password-field"
+                className={styles.label}
+              >
                 Contraseña
-              </span>
+              </label>
 
-              <input
+              <PasswordInput
+                id="password-field"
                 className={styles.input}
-                type="password"
                 name="password"
                 value={credentials.password}
                 placeholder="••••••••"
                 onChange={handleChange}
                 disabled={loading}
                 autoComplete="new-password"
+                aria-describedby="password-hint"
+                minLength={8}
                 required
               />
-            </label>
+
+              <span
+                id="password-hint"
+                className={styles.hint}
+              >
+                Mínimo 8 caracteres
+              </span>
+            </div>
 
             <Button
               type="submit"
@@ -162,7 +176,7 @@ function RegisterPage() {
           <button
             type="button"
             className={styles.link}
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/login", { state })}
           >
             Iniciar sesión
           </button>
