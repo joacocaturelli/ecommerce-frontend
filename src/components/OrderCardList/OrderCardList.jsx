@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { formatPrice } from '../../utils/formatPrice'
+import { getOrderStatus } from '../../utils/orderStatus'
 import styles from './OrderCardList.module.css'
 
 function OrderCardList({ order, num }) {
@@ -20,7 +21,7 @@ function OrderCardList({ order, num }) {
         </p>
 
         <p>
-          <span>Estado:</span> {order.status}
+          <span>Estado:</span> {getOrderStatus(order.status)}
         </p>
 
         <p>
