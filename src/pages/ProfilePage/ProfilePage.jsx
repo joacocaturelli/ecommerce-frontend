@@ -1,5 +1,7 @@
 import { useSelector } from "react-redux";
 import ButtonBack from "../../components/ButtonBack/ButtonBack";
+import NameForm from "../../components/ProfileForms/NameForm";
+import PasswordForm from "../../components/ProfileForms/PasswordForm";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import styles from "./ProfilePage.module.css";
 
@@ -74,16 +76,6 @@ function ProfilePage() {
           <div className={styles.info}>
             <div className={styles.field}>
               <span className={styles.label}>
-                Nombre
-              </span>
-
-              <p className={styles.value}>
-                {user.name}
-              </p>
-            </div>
-
-            <div className={styles.field}>
-              <span className={styles.label}>
                 Email
               </span>
 
@@ -91,6 +83,17 @@ function ProfilePage() {
                 {user.email}
               </p>
             </div>
+
+            {user.isDemo ? (
+              <p className={styles.description}>
+                Esta es una cuenta demo compartida: el nombre y la contraseña no se pueden cambiar.
+              </p>
+            ) : (
+              <>
+                <NameForm user={user} />
+                <PasswordForm user={user} />
+              </>
+            )}
           </div>
         </div>
       </section>
