@@ -22,8 +22,12 @@ function Header() {
 
   const { user } = useSelector((state) => state.auth);
 
-  const cartCount = useSelector(
-    (state) => state.cart.items.length
+  // Unidades, no productos distintos: así cambia siempre que se añade algo
+  const cartCount = useSelector((state) =>
+    state.cart.items.reduce(
+      (total, item) => total + item.quantity,
+      0
+    )
   );
 
   const isAdmin = useSelector(selectIsAdmin);
@@ -225,26 +229,60 @@ function Header() {
         </div>
 
 
-        {/* HAMBURGER */}
+        {/* MOBILE CART / HAMBURGER */}
 
-        <button
-          type="button"
-          className={`${styles.hamburger} ${
-            menuOpen ? styles.hamburgerOpen : ""
-          }`}
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={
-            menuOpen
-              ? "Cerrar menú"
-              : "Abrir menú"
-          }
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className={styles.mobileActions}>
+          {user && (
+            <Link
+              to="/cart"
+              onClick={handleNavClick}
+              className={styles.cartButton}
+              aria-label={`Carrito, ${cartCount} ${
+                cartCount === 1 ? "unidad" : "unidades"
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 8h12l1 12H5L6 8Z" />
+                <path d="M9 8V7a3 3 0 0 1 6 0v1" />
+              </svg>
+
+              {cartCount > 0 && (
+                <span className={styles.cartBadge}>
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </Link>
+          )}
+
+          <button
+            type="button"
+            className={`${styles.hamburger} ${
+              menuOpen ? styles.hamburgerOpen : ""
+            }`}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={
+              menuOpen
+                ? "Cerrar menú"
+                : "Abrir menú"
+            }
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
 
