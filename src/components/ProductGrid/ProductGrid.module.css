@@ -16,9 +16,10 @@
 
   display: grid;
 
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(280px, 1fr)
+  /* La portada fija las columnas. auto-fill: con pocos productos no se estiran */
+  grid-template-columns: var(
+    --grid-columns,
+    repeat(auto-fill, minmax(280px, 1fr))
   );
 
   gap: var(--space-lg);
