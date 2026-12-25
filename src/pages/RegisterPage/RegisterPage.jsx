@@ -64,7 +64,7 @@ function RegisterPage() {
 
           <div className={styles.header}>
             <p className={styles.eyebrow}>
-              React Shop Lab
+              Mi Tiendita Online
             </p>
 
             <h1 className={styles.title}>

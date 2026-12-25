@@ -9,7 +9,7 @@ function HomePage() {
         <div className={styles.content}>
 
           <p className={styles.eyebrow}>
-            Editorial selection
+            Nuestra selección
           </p>
 
           <h1 className={styles.title}>
@@ -47,12 +47,12 @@ function HomePage() {
             </span>
 
             <div className={styles.visualText}>
-              <span>React Shop</span>
-              <strong>Lab</strong>
+              <span>Mi Tiendita</span>
+              <strong>Online</strong>
             </div>
 
             <span className={styles.visualLabel}>
-              Collection
+              Colección
             </span>
           </div>
 
