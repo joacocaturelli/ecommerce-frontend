@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { removeProductThunk } from '../../store/features/cartSlice'
 import { Link } from 'react-router-dom'
 import Button from '../Button/Button'
+import { formatPrice } from '../../utils/formatPrice'
 import styles from './ProductCardCart.module.css'
 
 function ProductCardCart({ product, quantity }) {
@@ -56,7 +57,7 @@ function ProductCardCart({ product, quantity }) {
 
       <div className={styles.productFooter}>
         <h3 className={styles.price}>
-          {product.price}€
+          {formatPrice(product.price)}
         </h3>
 
         <p className={styles.quantity}>

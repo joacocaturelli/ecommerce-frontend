@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { formatPrice } from '../../utils/formatPrice'
 import styles from './OrderCardList.module.css'
 
 function OrderCardList({ order, num }) {
@@ -27,7 +28,7 @@ function OrderCardList({ order, num }) {
         </p>
 
         <p className={styles.total}>
-          Total: {order.total}€
+          Total: {formatPrice(order.total)}
         </p>
       </div>
 

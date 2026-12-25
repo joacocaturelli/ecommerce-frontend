@@ -11,6 +11,7 @@ import Button from "../../components/Button/Button";
 import ButtonBack from "../../components/ButtonBack/ButtonBack.jsx";
 import ReviewList from "../../components/ReviewList/ReviewList";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
+import { formatPrice } from "../../utils/formatPrice";
 import styles from "./ProductDetailPage.module.css";
 
 function ProductDetailPage() {
@@ -160,7 +161,7 @@ function ProductDetailPage() {
             </p>
 
             <p className={styles.price}>
-              {product.price}€
+              {formatPrice(product.price)}
             </p>
 
             <div className={styles.infoCart}>

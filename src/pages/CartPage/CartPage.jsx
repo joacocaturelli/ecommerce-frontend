@@ -5,6 +5,7 @@ import ProductList from "../../components/ProductList/ProductList";
 import StatusMessage from "../../components/StatusMessage/StatusMessage";
 import Button from "../../components/Button/Button";
 import ButtonBack from "../../components/ButtonBack/ButtonBack";
+import { formatPrice } from "../../utils/formatPrice";
 import styles from "./CartPage.module.css";
 
 function CartPage() {
@@ -40,7 +41,7 @@ function CartPage() {
     return acc + priceInCents * item.quantity;
   }, 0);
 
-  const total = (totalInCents / 100).toFixed(2);
+  const total = formatPrice(totalInCents / 100);
   const isEmpty = items.length === 0;
 
   async function handleCheckOut() {
@@ -114,7 +115,7 @@ function CartPage() {
               <div className={styles.summary}>
                 <div className={styles.total}>
                   <span>Total</span>
-                  <strong>{total}€</strong>
+                  <strong>{total}</strong>
                 </div>
 
                 <Button
