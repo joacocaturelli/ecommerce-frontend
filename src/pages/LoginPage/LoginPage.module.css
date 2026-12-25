@@ -54,6 +54,16 @@
   gap: var(--space-lg);
 }
 
+.demo {
+  width: 100%;
+  max-width: 350px;
+
+  display: flex;
+  flex-direction: column;
+
+  text-align: center;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -169,6 +179,10 @@
   .loginForm {
     max-width: none;
     gap: var(--space-md);
+  }
+
+  .demo {
+    max-width: none;
   }
 
   .input {

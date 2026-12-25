@@ -12,7 +12,7 @@ function PrivateRoute ({ children, requiredRole }) {
   }
 
   if (!user) {
-    return <Navigate to={'/login'} replace />
+    return <Navigate to={'/login'} replace state={{from: location}} />
   }
 
   if (requiredRole && user?.role !== requiredRole) {

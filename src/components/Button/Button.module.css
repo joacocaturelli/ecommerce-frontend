@@ -133,6 +133,25 @@
 
 
 /* =========================
+   OUTLINE
+========================= */
+
+.outline {
+  background-color: transparent;
+
+  color: var(--color-primary);
+}
+
+.outline:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.outline:disabled:hover {
+  background-color: transparent;
+}
+
+
+/* =========================
    DISABLED
 ========================= */
 
@@ -145,8 +164,11 @@
   box-shadow: none;
 }
 
-.button:disabled:hover {
+.button:disabled:hover:not(.outline) {
   background-color: var(--color-primary);
+}
+
+.button:disabled:hover {
   border-color: var(--color-primary);
 
   transform: none;

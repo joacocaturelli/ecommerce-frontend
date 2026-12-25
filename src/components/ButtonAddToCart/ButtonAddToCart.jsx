@@ -1,18 +1,19 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { addProductThunk } from "../../store/features/cartSlice";
 import Button from "../Button/Button";
 
 function ButtonAddToCart({ product, quantity = 1, ...props }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { user } = useSelector((state) => state.auth);
   const isAdding = useSelector((state) => state.cart.addingId === product.id);
 
   function handleClick() {
     if (!user) {
-      navigate("/login");
+      navigate("/login", { state: { from: location } });
       return;
     }
 
