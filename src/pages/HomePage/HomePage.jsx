@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
+import HeroCarousel from "../../components/HeroCarousel/HeroCarousel";
 import ProductGrid from "../../components/ProductGrid/ProductGrid";
 import ProductGridSkeleton from "../../components/ProductGrid/ProductGridSkeleton";
 import { useProducts } from "../../hooks/useProducts";
 import { CATEGORIES } from "../../utils/categories";
-import heroPhoto from "../../assets/portada.webp"; // Alexandra Iva, Unsplash
 import styles from "./HomePage.module.css";
 
 const NEWS_COUNT = 4;
-const FEATURED_NAME = "Gabardina beige"; // La prenda que se parece a la de la foto
 
 function HomePage() {
   const { products, loading } = useProducts();
@@ -16,7 +15,6 @@ function HomePage() {
     .filter((product) => product.stock > 0)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
-  const featured = available.find((product) => product.name === FEATURED_NAME);
   const news = available.slice(0, NEWS_COUNT);
 
   return (
@@ -54,22 +52,7 @@ function HomePage() {
         </div>
 
 
-        <div className={styles.visual}>
-          <img
-            className={styles.photo}
-            src={heroPhoto}
-            alt="Mujer con gabardina y sombrero beige"
-            width={1000}
-            height={1190}
-          />
-
-          {featured && (
-            <Link to={`/products/${featured.id}`} className={styles.look}>
-              <span>Consigue un look similar</span>
-              {featured.name} →
-            </Link>
-          )}
-        </div>
+        <HeroCarousel products={available} />
 
       </section>
 

@@ -164,88 +164,6 @@
 
 
 /* =========================
-   ELEMENTO VISUAL
-========================= */
-
-.visual {
-  position: relative;
-
-  width: min(100%, 500px);
-  aspect-ratio: 0.84;
-
-  justify-self: center;
-
-  border-radius: var(--radius-xl);
-
-  box-shadow: var(--shadow-lg);
-
-  overflow: hidden;
-}
-
-/* Velo crema: la foto original es fría y desentona con la tienda */
-.visual::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background-color: #fff0d2;
-
-  mix-blend-mode: multiply;
-
-  pointer-events: none;
-}
-
-.photo {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: center top;
-}
-
-.look {
-  position: absolute;
-  z-index: 1;
-  bottom: var(--space-md);
-  left: var(--space-md);
-
-  padding: 0.6rem 1rem;
-
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-
-  background-color: var(--color-card);
-
-  font-size: var(--font-sm);
-  font-weight: 600;
-
-  transition: var(--transition);
-}
-
-.look span {
-  display: block;
-
-  color: var(--color-text-muted);
-
-  font-size: var(--font-xs);
-  font-weight: 500;
-}
-
-.look:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.look:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-}
-
-
-/* =========================
    CATEGORÍAS Y NOVEDADES
 ========================= */
 
@@ -509,12 +427,6 @@
     margin-top: var(--space-lg);
   }
 
-  .visual {
-    aspect-ratio: 0.9;
-
-    border-radius: var(--radius-lg);
-  }
-
   .section,
   .newsHeader {
     padding: 0 var(--padding-page-mobile);
@@ -562,8 +474,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cta,
-  .category,
-  .look {
+  .category {
     transition: none;
   }
 }
