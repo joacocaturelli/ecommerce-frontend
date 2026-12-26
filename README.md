@@ -102,6 +102,10 @@ No hace falta configurar nada más. Si tu backend usa otra dirección, copia `.e
 
 GitHub Actions ejecuta el lint y el build en cada pull request.
 
+## Créditos
+
+Foto de la portada: [Alexandra Iva](https://unsplash.com/photos/aPIN2_ITQ2M), en Unsplash.
+
 ## Sobre el proyecto
 
 Nació como proyecto del bootcamp de Desarrollo Web Full Stack de The Bridge y lo he seguido mejorando después.
