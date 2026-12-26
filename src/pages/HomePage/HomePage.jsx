@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import HeroCarousel from "../../components/HeroCarousel/HeroCarousel";
 import ProductGrid from "../../components/ProductGrid/ProductGrid";
 import ProductGridSkeleton from "../../components/ProductGrid/ProductGridSkeleton";
 import { useProducts } from "../../hooks/useProducts";
@@ -51,27 +52,7 @@ function HomePage() {
         </div>
 
 
-        <div
-          className={styles.visual}
-          aria-hidden="true"
-        >
-          <div className={styles.visualCard}>
-            <span className={styles.visualNumber}>
-              01
-            </span>
-
-            <div className={styles.visualText}>
-              <span>Mi Tiendita</span>
-              <strong>Online</strong>
-            </div>
-
-            <span className={styles.visualLabel}>
-              Colección
-            </span>
-          </div>
-
-          <div className={styles.circle} />
-        </div>
+        <HeroCarousel products={available} />
 
       </section>
 

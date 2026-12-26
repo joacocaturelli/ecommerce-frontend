@@ -102,6 +102,17 @@ No hace falta configurar nada más. Si tu backend usa otra dirección, copia `.e
 
 GitHub Actions ejecuta el lint y el build en cada pull request.
 
+## Créditos
+
+Fotos de la portada, de [Unsplash](https://unsplash.com):
+
+- Gabardina: [Alexandra Iva](https://unsplash.com/photos/aPIN2_ITQ2M)
+- Vestido rojo: [sammy swae](https://unsplash.com/photos/JOKpygi5wfk)
+- Camisa celeste: [GlassesShop](https://unsplash.com/photos/_u21CfGo53c)
+- Abrigo gris: [aytam zaker](https://unsplash.com/photos/tbf_V04iRFA)
+- Vestido floral: [arman grigoryan](https://unsplash.com/photos/IWLtGhpYt5Y)
+- Bolso marrón: [Muneeb Malhotra](https://unsplash.com/photos/WRsSD_vi_Ls)
+
 ## Sobre el proyecto
 
 Nació como proyecto del bootcamp de Desarrollo Web Full Stack de The Bridge y lo he seguido mejorando después.
